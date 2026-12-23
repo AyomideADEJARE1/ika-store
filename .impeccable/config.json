@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T13:47:06.080Z",
+        "reason": "Cream #FBF7EF is a brand colour pinned by the client brief and CLAUDE.md; the loading screen matches the shop background."
+      }
+    ]
+  }
+}

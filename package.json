@@ -1,0 +1,41 @@
+{
+  "name": "ika-store",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/thumbs.mjs && tsc -p tsconfig.json && tsc -p functions/tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p functions/tsconfig.json",
+    "preview": "npm run build && wrangler pages dev --port 8788",
+    "db:local": "wrangler d1 execute ika-store --local --file=db/schema.sql && wrangler d1 execute ika-store --local --file=db/seed.sql",
+    "db:remote": "wrangler d1 execute ika-store --remote --file=db/schema.sql && wrangler d1 execute ika-store --remote --file=db/seed.sql",
+    "deploy": "npm run build && wrangler pages deploy --branch main",
+    "db:local:reset": "wrangler d1 execute ika-store --local --file=db/reset.sql && npm run db:local",
+    "api": "wrangler pages dev --port 8788",
+    "thumbs": "node scripts/thumbs.mjs"
+  },
+  "dependencies": {
+    "jose": "^5.9.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.33.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "wrangler": "^4.177.0"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true,
+    "esbuild@0.28.2": true,
+    "sharp@0.35.5": true,
+    "sharp@0.33.5": true,
+    "workerd@1.20261217.1": true
+  }
+}

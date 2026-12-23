@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iyanunioluwa Kitchen Appliances | Dugbe, Ibadan</title>
+    <meta name="description" content="Pots, gas cookers, blenders, kitchen tools and home appliances in Dugbe, Ibadan. Order on WhatsApp. Delivery anywhere in Nigeria." />
+    <meta name="theme-color" content="#4B1E6E" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Ask for the products straight away, while the app code is still downloading (the shop only, not /admin).
+      // src/api.ts picks this request up. As soon as the reply names the first slideshow photo, start loading it too.
+      if (!location.pathname.startsWith("/admin")) {
+        window.__ikaCatalog = fetch("/api/catalog", { credentials: "same-origin" });
+        window.__ikaCatalog
+          .then(function (r) { return r.ok ? r.clone().json() : null; })
+          .then(function (d) {
+            var src = d && d.settings && d.settings.hero_images && d.settings.hero_images[0];
+            if (typeof src !== "string" || !/^\/(img|media)\//.test(src)) return;
+            var l = document.createElement("link");
+            l.rel = "preload"; l.as = "image"; l.href = src; l.setAttribute("fetchpriority", "high");
+            document.head.appendChild(l);
+          })
+          .catch(function () {});
+      }
+    </script>
+    <!-- Fonts load without holding up the page: text shows in a fallback font first, then swaps. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" />
+    <!-- Allura is only used for three fixed phrases ("Kitchen Appliances", "Our collection", "Need help choosing?"),
+         so only their letters are downloaded. Using Allura for new text? Add its letters to text= below. -->
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Allura&display=swap&text=%20%3FAKNOacdeghilnoprstu" />
+    <style>
+      html { background: #FBF7EF; }
+      body { margin: 0; }
+      .boot { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 14px; color: #64566F; font: 15px/1.4 system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Shown until the app starts, so a slow connection sees the shop's mark instead of a blank page. -->
+      <div class="boot" role="status"><img src="/favicon.svg" width="64" height="64" alt="" /><span>Loading the shop…</span></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

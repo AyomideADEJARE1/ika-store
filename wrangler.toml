@@ -1,0 +1,23 @@
+# Cloudflare Pages project config (free plan: Pages + Functions + D1; R2 optional)
+name = "ika-store"
+account_id = "7e0c4652f0f92ec7db643c9f4c02fa08"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ika-store"
+# Run `npx wrangler d1 create ika-store` and paste the id it prints here.
+database_id = "65f894a8-369a-4305-8591-b6be810cc4f4"
+
+# OPTIONAL: R2 for uploaded photos. Without it, photos are saved in D1 (free, no card).
+# Cloudflare asks for a payment card before turning R2 on. To use it, run
+# `npx wrangler r2 bucket create ika-store-media` and remove the # from the 3 lines below.
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "ika-store-media"
+
+[vars]
+# Fill these after setting up Cloudflare Access for /admin and /api/admin (see README).
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
