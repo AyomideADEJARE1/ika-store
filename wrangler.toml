@@ -1,6 +1,5 @@
 # Cloudflare Pages project config (free plan: Pages + Functions + D1; R2 optional)
 name = "ika-store"
-account_id = "7e0c4652f0f92ec7db643c9f4c02fa08"
 pages_build_output_dir = "dist"
 compatibility_date = "2024-12-01"
 
